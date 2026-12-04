@@ -1,0 +1,41 @@
+# Configuración de los servicios de Informado (frecuencias aprobadas por Nico el 4/12).
+# Horas en hora argentina.
+
+# El tiempo y las alertas del SMN se miden en cada vuelta (cada 10 minutos).
+
+dolar:
+  dias: [0, 1, 2, 3, 4]       # lunes a viernes (0 = lunes). En feriados corre igual: el valor no cambia.
+  desde: "10:00"
+  hasta: "15:30"
+  cada_minutos: 30
+
+riesgo_pais:
+  desde: "06:00"               # una vez por día, muy temprano (la fuente trae el cierre del día anterior)
+
+inflacion:
+  hora_publicacion: "16:00"    # el INDEC publica el IPC a las 16
+  cada_minutos_el_dia: 30      # el día de publicación, cada 30 minutos hasta que aparezca el mes nuevo
+  control_desde: "10:00"       # el resto de los días, una consulta por día desde esta hora
+  # Inflación provisoria tomada de los diarios (aprobada por Nico el 4/12): el día de publicación y el
+  # siguiente, con las notas que ya guarda Informado (título y bajada).
+  diarios_minimos: 3
+  notas_url: "https://raw.githubusercontent.com/nicoceijas/informado/main/datos/notas/{fecha}.json"
+  # Calendario de difusión del INDEC: fecha de publicación → mes del índice. Se actualiza una vez por
+  # semestre desde https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_<semestre>.pdf
+  # (la revisión diaria avisa si falta la próxima fecha).
+  calendario:
+    "2026-11-12": "2026-10"
+    "2026-12-15": "2026-11"
+    "2027-01-14": "2026-12"
+    "2027-02-12": "2027-01"
+    "2027-03-12": "2027-02"
+    "2027-04-15": "2027-03"
+    "2027-05-13": "2027-04"
+    "2027-06-11": "2027-05"
+
+alarmas:
+  tiempo_minutos: 30
+  alertas_minutos: 30
+  dolar_minutos: 60            # solo en el horario del dólar
+  riesgo_pais_horas: 26
+  inflacion_horas: 24          # después de la hora de publicación, sin el mes nuevo (ni provisorio)

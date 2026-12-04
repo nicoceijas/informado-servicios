@@ -1,0 +1,103 @@
+name: Servicios (cada 10 minutos)
+
+# Carril chico de Informado (decisión de Nico del 4/12): el tiempo, las alertas del SMN y los
+# indicadores, cada uno a su ritmo (servicios/plan.py y config/servicios.yaml).
+#   1. «medir» trae lo publicado en la vuelta anterior, mide lo que toca, valida y publica en la rama
+#      `publicado` (un solo commit, se reemplaza). La app de Informado lee esa rama directo.
+#      Si hay problemas, abre o actualiza el issue «Alarma: servicios»; cuando se normaliza, lo cierra.
+#   2. «esperar» completa los 10 minutos desde que empezó la vuelta y lanza la próxima, con hasta
+#      3 intentos (el 2/12 un error 500 de GitHub cortó la cadena del tiempo: propuesta V).
+# El horario programado es solo un respaldo para reiniciar la cadena si alguna vez se corta.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "servicios/**"
+      - "config/**"
+      - ".github/workflows/servicios.yml"
+  schedule:
+    - cron: "7 * * * *"   # respaldo: reinicia la cadena si se cortó
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+
+# Una sola cadena a la vez: una vuelta nueva queda en espera y reemplaza a la que esperaba antes.
+concurrency:
+  group: servicios
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - name: Pruebas
+        run: python -m pytest -q tests
+      - name: Traer lo publicado en la vuelta anterior
+        run: |
+          mkdir -p datos
+          if git fetch -q --depth=1 origin publicado 2>/dev/null; then
+            for f in estado.json tiempo.json alertas_smn.json indicadores.json; do
+              git show "FETCH_HEAD:$f" > "datos/$f" 2>/dev/null || rm -f "datos/$f"
+            done
+          else
+            echo "Primera vuelta: se parte de los últimos datos de Informado."
+            curl -sfL https://raw.githubusercontent.com/nicoceijas/informado/tiempo/tiempo.json -o datos/tiempo.json || true
+            curl -sfL https://raw.githubusercontent.com/nicoceijas/informado/main/datos/indicadores.json -o datos/indicadores.json || true
+          fi
+      - name: Medir y validar
+        run: python -m servicios
+      - name: Publicar en la rama «publicado»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/pub
+          for f in estado.json tiempo.json alertas_smn.json indicadores.json; do [ -f "datos/$f" ] && cp "datos/$f" /tmp/pub/; done
+          cd /tmp/pub
+          git init -q -b publicado
+          git add .
+          git -c user.name=informado-bot -c user.email=informado-bot@users.noreply.github.com commit -q -m "Servicios $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" publicado && exit 0
+            sleep 5
+          done
+          echo "::error::No se pudo publicar"; exit 1
+      - name: Alarma
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m servicios.alarma --titulo "Alarma: servicios" --estado datos/estado.json
+
+  esperar:
+    needs: medir
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Completar 10 minutos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          inicio=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          resto=$(( 600 - ( $(date -u +%s) - $(date -u -d "$inicio" +%s) ) ))
+          echo "Faltan $resto segundos para los 10 minutos."
+          if [ "$resto" -gt 0 ]; then sleep "$resto"; fi
+      - name: Lanzar la próxima vuelta (hasta 3 intentos)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            if gh workflow run servicios.yml --repo "$GITHUB_REPOSITORY" --ref main; then echo "Próxima vuelta lanzada."; exit 0; fi
+            echo "Intento $i falló; se reintenta en 60 s."
+            sleep 60
+          done
+          echo "::error::No se pudo lanzar la próxima vuelta: la reinicia el respaldo horario o «Publicar» de Informado avisa."
+          exit 1
