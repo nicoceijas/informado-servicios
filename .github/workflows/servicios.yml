@@ -74,7 +74,8 @@ jobs:
       - name: Alarma
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python -m servicios.alarma --titulo "Alarma: servicios" --estado datos/estado.json
+        run: |
+          python -m servicios.alarma --titulo "Alarma: servicios" --estado datos/estado.json
 
   esperar:
     needs: medir
