@@ -1,0 +1,56 @@
+{
+ "actualizado": "2026-12-05T15:53:02+00:00",
+ "medido": [
+  "alertas",
+  "tiempo"
+ ],
+ "servicios": {
+  "tiempo": {
+   "intento": "2026-12-05T15:53:02+00:00",
+   "ok": "2026-12-05T15:53:02+00:00",
+   "error": "Open-Meteo caba: HTTPError: HTTP Error 429: Too Many Requests; Open-Meteo gba: HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  "alertas": {
+   "intento": "2026-12-05T15:53:02+00:00",
+   "ok": "2026-12-05T15:53:02+00:00",
+   "error": null
+  },
+  "dolar": {
+   "intento": "2026-12-04T18:10:09+00:00",
+   "ok": "2026-12-04T18:10:09+00:00",
+   "error": null
+  },
+  "riesgo_pais": {
+   "intento": "2026-12-05T09:02:01+00:00",
+   "ok": "2026-12-05T09:02:01+00:00",
+   "error": null
+  },
+  "inflacion": {
+   "intento": "2026-12-05T13:02:31+00:00",
+   "ok": "2026-12-05T13:02:31+00:00",
+   "error": null
+  }
+ },
+ "inflacion": {
+  "oficial": {
+   "valor": 2.2,
+   "mes": "2026-10",
+   "fuente": "INDEC, vía BCRA",
+   "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31",
+   "actualizado": true,
+   "mes_nombre": "octubre 2026",
+   "medido": "2026-12-05T13:02:31+00:00"
+  },
+  "publicacion_vigente": {
+   "fecha": "2026-11-12",
+   "mes": "2026-10"
+  },
+  "proxima_publicacion": {
+   "fecha": "2026-12-15",
+   "mes": "2026-11"
+  }
+ },
+ "validacion": [],
+ "avisos": [],
+ "alarmas": []
+}
