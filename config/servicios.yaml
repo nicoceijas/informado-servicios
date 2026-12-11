@@ -19,7 +19,7 @@ inflacion:
   # Inflación provisoria tomada de los diarios (aprobada por Nico el 4/12): el día de publicación y el
   # siguiente, con las notas que ya guarda Informado (título y bajada).
   diarios_minimos: 3
-  notas_url: "https://raw.githubusercontent.com/nicoceijas/informado/main/datos/notas/{fecha}.json"
+  notas_url: "https://raw.githubusercontent.com/nicoceijas/informado-recolector/main/datos/notas/{fecha}.json"   # 11/12: paso 3 de la mudanza
   # Calendario de difusión del INDEC: fecha de publicación → mes del índice. Se actualiza una vez por
   # semestre desde https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_<semestre>.pdf
   # (la revisión diaria avisa si falta la próxima fecha).
