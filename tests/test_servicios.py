@@ -44,6 +44,22 @@ def test_riesgo_pais_una_vez_por_dia_temprano():
     assert "riesgo_pais" not in plan.que_medir(ar("2026-12-04T09:00"), CFG, hecho, {})
 
 
+def test_riesgo_pais_atrasado_se_vuelve_a_pedir():
+    """11/12: a las 6 ArgentinaDatos puede tener todavía el cierre de anteayer. Mientras el dato sea de
+    antes del último día hábil, se vuelve a pedir cada 30 minutos."""
+    hecho = est(riesgo_pais=ar("2026-12-11T06:00"), dolar=ar("2026-12-11T05:00"), inflacion=ar("2026-12-11T10:00"))
+    viejo = {"riesgo_pais": {"valor": 911, "fecha": "2026-12-09"}}
+    nuevo = {"riesgo_pais": {"valor": 923, "fecha": "2026-12-10"}}
+    assert "riesgo_pais" not in plan.que_medir(ar("2026-12-11T06:20"), CFG, hecho, viejo)   # menos de 30 min
+    assert "riesgo_pais" in plan.que_medir(ar("2026-12-11T06:30"), CFG, hecho, viejo)
+    assert "riesgo_pais" not in plan.que_medir(ar("2026-12-11T09:00"), CFG, hecho, nuevo)
+    # Lunes: el último día hábil es el viernes.
+    lunes = est(riesgo_pais=ar("2026-12-14T06:00"), dolar=ar("2026-12-14T05:00"), inflacion=ar("2026-12-14T10:00"))
+    assert plan.dia_habil_anterior(ar("2026-12-14T09:00").date()).isoformat() == "2026-12-11"
+    assert "riesgo_pais" not in plan.que_medir(ar("2026-12-14T09:00"), CFG, lunes, {"riesgo_pais": {"fecha": "2026-12-11"}})
+
+
+
 def test_inflacion_el_dia_de_publicacion():
     ind = {"inflacion": {"mes": "2026-10", "valor": 2.2}}
     base = est(inflacion=ar("2026-12-15T10:00"), dolar=ar("2026-12-15T15:30"), riesgo_pais=ar("2026-12-15T06:00"))
