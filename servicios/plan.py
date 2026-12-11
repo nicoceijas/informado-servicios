@@ -3,7 +3,8 @@
 La cadena corre cada 10 minutos. En cada vuelta:
 - el tiempo y las alertas del SMN, siempre;
 - el dólar, cada 30 minutos de lunes a viernes de 10:00 a 15:30;
-- el riesgo país, una vez por día desde las 6:00;
+- el riesgo país, una vez por día desde las 6:00; si el dato todavía es de antes del último día hábil
+  (ArgentinaDatos lo publica más tarde), se vuelve a pedir cada 30 minutos hasta que llegue (11/12);
 - la inflación oficial: el día de publicación del INDEC (calendario en config/servicios.yaml), desde
   las 16:00 y cada 30 minutos hasta que aparece el mes nuevo; el resto de los días, una vez por día;
 - la inflación provisoria de los diarios: el día de publicación (desde las 16:00) y el siguiente,
@@ -53,6 +54,21 @@ def _ok_hoy(estado, servicio, hoy):
     return ok is not None and ok.astimezone(AR).date() == hoy
 
 
+def dia_habil_anterior(hoy):
+    """El último día de lunes a viernes antes de `hoy` (los feriados no se descuentan)."""
+    d = hoy - timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+def riesgo_atrasado(indicadores, hoy):
+    """¿El riesgo país guardado es de antes del último día hábil? (11/12: a las 6 ArgentinaDatos
+    todavía no publicó el cierre del día anterior, y servicios se quedaba todo el día con el dato viejo.)"""
+    fecha = ((indicadores or {}).get("riesgo_pais") or {}).get("fecha") or ""
+    return bool(fecha) and fecha < dia_habil_anterior(hoy).isoformat()
+
+
 def _intento_hoy(estado, servicio, hoy):
     i = _dt(((estado or {}).get("servicios", {}).get(servicio) or {}).get("intento"))
     return i is not None and i.astimezone(AR).date() == hoy
@@ -83,7 +99,8 @@ def que_medir(ahora, cfg, estado, indicadores):
     if primera or (en_horario and _paso(estado, "dolar", ahora, d["cada_minutos"])):
         medir.add("dolar")
 
-    if primera or (hh >= hora(cfg["riesgo_pais"]["desde"]) and not _ok_hoy(estado, "riesgo_pais", hoy)
+    if primera or (hh >= hora(cfg["riesgo_pais"]["desde"])
+                   and (not _ok_hoy(estado, "riesgo_pais", hoy) or riesgo_atrasado(indicadores, hoy))
                    and _paso(estado, "riesgo_pais", ahora, 30)):
         medir.add("riesgo_pais")
 
