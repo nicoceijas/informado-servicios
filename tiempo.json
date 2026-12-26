@@ -1,0 +1,80 @@
+{
+ "actualizado": "2026-12-26T12:14:41-03:00",
+ "zonas": [
+  {
+   "id": "caba",
+   "nombre": "Ciudad de Buenos Aires",
+   "temp": 27.0,
+   "estado": "Despejado",
+   "hora": "2026-12-26T12:00:00-03:00",
+   "fuente": "Open-Meteo",
+   "url": "https://open-meteo.com/",
+   "min": 13.9,
+   "max": 27.6,
+   "fuente_minmax": "SMN",
+   "pronostico": [
+    {
+     "fecha": "2026-12-27",
+     "estado": "Despejado",
+     "min": 17.4,
+     "max": 26.0,
+     "lluvia": 0
+    },
+    {
+     "fecha": "2026-12-28",
+     "estado": "Nublado",
+     "min": 19.3,
+     "max": 28.9,
+     "lluvia": 2
+    },
+    {
+     "fecha": "2026-12-29",
+     "estado": "Despejado",
+     "min": 21.1,
+     "max": 31.1,
+     "lluvia": 1
+    }
+   ],
+   "fuente_pronostico": "Open-Meteo",
+   "url_pronostico": "https://open-meteo.com/"
+  },
+  {
+   "id": "gba",
+   "nombre": "Gran Buenos Aires",
+   "temp": 27.4,
+   "estado": "Despejado",
+   "hora": "2026-12-26T12:00:00-03:00",
+   "fuente": "Open-Meteo",
+   "url": "https://open-meteo.com/",
+   "min": 15.1,
+   "max": 27.5,
+   "fuente_minmax": "SMN",
+   "pronostico": [
+    {
+     "fecha": "2026-12-27",
+     "estado": "Despejado",
+     "min": 15.6,
+     "max": 27.7,
+     "lluvia": 0
+    },
+    {
+     "fecha": "2026-12-28",
+     "estado": "Parcialmente nublado",
+     "min": 17.6,
+     "max": 29.7,
+     "lluvia": 2
+    },
+    {
+     "fecha": "2026-12-29",
+     "estado": "Despejado",
+     "min": 19.9,
+     "max": 32.8,
+     "lluvia": 0
+    }
+   ],
+   "fuente_pronostico": "Open-Meteo",
+   "url_pronostico": "https://open-meteo.com/"
+  }
+ ],
+ "errores": []
+}

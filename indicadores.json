@@ -1,0 +1,30 @@
+{
+ "generado": "2026-12-26T15:14:41+00:00",
+ "dolar": {
+  "compra": 1605.0,
+  "venta": 1655.0,
+  "fecha": "2026-12-24",
+  "fuente": "Banco Nación",
+  "url": "https://www.bna.com.ar/Personas",
+  "actualizado": true,
+  "medido": "2026-12-25T18:10:07+00:00"
+ },
+ "riesgo_pais": {
+  "valor": 791,
+  "fecha": "2026-12-25",
+  "fuente": "JP Morgan (EMBI), vía ArgentinaDatos",
+  "url": "https://argentinadatos.com/",
+  "actualizado": true,
+  "medido": "2026-12-26T09:03:52+00:00"
+ },
+ "inflacion": {
+  "valor": 1.5,
+  "mes": "2026-11",
+  "fuente": "INDEC, vía BCRA",
+  "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31",
+  "actualizado": true,
+  "mes_nombre": "noviembre 2026",
+  "medido": "2026-12-26T13:04:23+00:00"
+ },
+ "errores": {}
+}

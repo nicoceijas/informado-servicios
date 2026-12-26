@@ -1,0 +1,61 @@
+{
+ "actualizado": "2026-12-26T15:14:41+00:00",
+ "medido": [
+  "alertas",
+  "tiempo"
+ ],
+ "servicios": {
+  "tiempo": {
+   "intento": "2026-12-26T15:14:41+00:00",
+   "ok": "2026-12-26T15:14:41+00:00",
+   "error": null
+  },
+  "alertas": {
+   "intento": "2026-12-26T15:14:41+00:00",
+   "ok": "2026-12-26T15:14:41+00:00",
+   "error": null
+  },
+  "dolar": {
+   "intento": "2026-12-25T18:10:07+00:00",
+   "ok": "2026-12-25T18:10:07+00:00",
+   "error": null
+  },
+  "riesgo_pais": {
+   "intento": "2026-12-26T09:03:52+00:00",
+   "ok": "2026-12-26T09:03:52+00:00",
+   "error": null
+  },
+  "inflacion": {
+   "intento": "2026-12-26T13:04:23+00:00",
+   "ok": "2026-12-26T13:04:23+00:00",
+   "error": null
+  },
+  "inflacion_diarios": {
+   "intento": "2026-12-15T19:39:22+00:00",
+   "ok": "2026-12-15T19:39:22+00:00",
+   "error": null
+  }
+ },
+ "inflacion": {
+  "oficial": {
+   "valor": 1.5,
+   "mes": "2026-11",
+   "fuente": "INDEC, vía BCRA",
+   "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31",
+   "actualizado": true,
+   "mes_nombre": "noviembre 2026",
+   "medido": "2026-12-26T13:04:23+00:00"
+  },
+  "publicacion_vigente": {
+   "fecha": "2026-12-15",
+   "mes": "2026-11"
+  },
+  "proxima_publicacion": {
+   "fecha": "2027-01-14",
+   "mes": "2026-12"
+  }
+ },
+ "validacion": [],
+ "avisos": [],
+ "alarmas": []
+}
