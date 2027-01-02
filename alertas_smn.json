@@ -1,0 +1,9 @@
+{
+ "actualizado": "2027-01-02T17:17:22+00:00",
+ "fuente": "SMN",
+ "url": "https://www.smn.gob.ar/alertas",
+ "ok": false,
+ "amba": [],
+ "zonas_vistas": [],
+ "error": "ParseError: mismatched tag: line 73, column 2"
+}

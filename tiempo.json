@@ -1,0 +1,80 @@
+{
+ "actualizado": "2027-01-02T14:17:19-03:00",
+ "zonas": [
+  {
+   "id": "caba",
+   "nombre": "Ciudad de Buenos Aires",
+   "temp": 28.0,
+   "estado": "Parcialmente nublado",
+   "hora": "2027-01-02T14:15:00-03:00",
+   "fuente": "Open-Meteo",
+   "url": "https://open-meteo.com/",
+   "min": 15.7,
+   "max": 29.7,
+   "fuente_minmax": "SMN",
+   "pronostico": [
+    {
+     "fecha": "2027-01-03",
+     "estado": "Nublado",
+     "min": 21.2,
+     "max": 28.5,
+     "lluvia": 20
+    },
+    {
+     "fecha": "2027-01-04",
+     "estado": "Llovizna",
+     "min": 23.9,
+     "max": 30.1,
+     "lluvia": 24
+    },
+    {
+     "fecha": "2027-01-05",
+     "estado": "Llovizna",
+     "min": 23.7,
+     "max": 28.3,
+     "lluvia": 51
+    }
+   ],
+   "fuente_pronostico": "Open-Meteo",
+   "url_pronostico": "https://open-meteo.com/"
+  },
+  {
+   "id": "gba",
+   "nombre": "Gran Buenos Aires",
+   "temp": 30.1,
+   "estado": "Mayormente despejado",
+   "hora": "2027-01-02T14:15:00-03:00",
+   "fuente": "Open-Meteo",
+   "url": "https://open-meteo.com/",
+   "min": 17.8,
+   "max": 29.5,
+   "fuente_minmax": "SMN",
+   "pronostico": [
+    {
+     "fecha": "2027-01-03",
+     "estado": "Nublado",
+     "min": 19.7,
+     "max": 31.3,
+     "lluvia": 18
+    },
+    {
+     "fecha": "2027-01-04",
+     "estado": "Llovizna",
+     "min": 20.9,
+     "max": 32.3,
+     "lluvia": 26
+    },
+    {
+     "fecha": "2027-01-05",
+     "estado": "Llovizna",
+     "min": 22.9,
+     "max": 31.0,
+     "lluvia": 59
+    }
+   ],
+   "fuente_pronostico": "Open-Meteo",
+   "url_pronostico": "https://open-meteo.com/"
+  }
+ ],
+ "errores": []
+}
